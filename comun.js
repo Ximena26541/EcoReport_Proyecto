@@ -51,22 +51,22 @@ function activarCerrarSesion() {
     document.querySelectorAll("#cerrarSesion").forEach(boton => {
         boton.onclick = function(e) {
             e.preventDefault();
-            e.stopPropagation();
+            let pagina = window.location.pathname;
+            if (pagina.endsWith("dashboard.html")) {
+                let respuesta = confirm("¿Estás seguro de que deseas cerrar tu sesión?");
+                if (!respuesta) {
+                    return;
+                }
+            }
             cerrarSesion();
         };
     });
 }
 function cerrarSesion() {
-    let respuesta = window.confirm("¿Estás seguro de que deseas cerrar tu sesión?");
-    if (respuesta === true) {
-        sessionStorage.removeItem("usuarioActivo");
-        window.location.href = "index.html";
-    } else {
-        return false;
-    }
+    sessionStorage.removeItem("usuarioActivo");
+    window.location.href = "index.html";
 }
 document.addEventListener("DOMContentLoaded", activarCerrarSesion);
-
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
     return JSON.parse(localStorage.getItem("reportes")) || [];
