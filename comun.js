@@ -65,6 +65,7 @@ function cerrarSesion() {
         return false;
     }
 }
+activarCerrarSesion();
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
     return JSON.parse(localStorage.getItem("reportes")) || [];
@@ -202,5 +203,3 @@ function formatearFecha(marcaTiempo) {
         timeStyle: "short"
     });
 }
-
-document.addEventListener("DOMContentLoaded", activarCerrarSesion);
