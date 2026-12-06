@@ -56,14 +56,18 @@ function activarCerrarSesion() {
         };
     });
 }
-function cerrarSesion() {
-    let respuesta = window.confirm("¿Estás seguro de que deseas cerrar tu sesión?");
-    if (respuesta === true) {
-        sessionStorage.removeItem("usuarioActivo");
-        window.location.href = "index.html";
-    } else {
-        return false;
-    }
+function activarCerrarSesion() {
+    document.addEventListener("click", function(e) {
+        let boton = e.target.closest("#cerrarSesion");
+        if (boton) {
+            e.preventDefault();
+            let respuesta = confirm("¿Estás seguro de que deseas cerrar tu sesión?");
+            if (respuesta) {
+                sessionStorage.removeItem("usuarioActivo");
+                window.location.href = "index.html";
+            }
+        }
+    });
 }
 activarCerrarSesion();
 // ====== Datos (LocalStorage) ======
