@@ -65,7 +65,7 @@ function cerrarSesion() {
         return false;
     }
 }
-
+document.addEventListener("DOMContentLoaded", activarCerrarSesion);
 
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
@@ -205,4 +205,3 @@ function formatearFecha(marcaTiempo) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", activarCerrarSesion);
