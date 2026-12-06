@@ -65,8 +65,6 @@ function cerrarSesion() {
         return false;
     }
 }
-document.addEventListener("DOMContentLoaded", activarCerrarSesion);
-
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
     return JSON.parse(localStorage.getItem("reportes")) || [];
