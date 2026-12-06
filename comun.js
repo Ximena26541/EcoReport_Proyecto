@@ -47,25 +47,26 @@ function protegerPagina(rol) {
     }
     return usuario;
 }
-
 function activarCerrarSesion() {
-    let boton = document.getElementById("cerrarSesion");
-
-    if (boton) {
-        boton.addEventListener("click", function(e) {
+    document.querySelectorAll("#cerrarSesion").forEach(boton => {
+        boton.onclick = function(e) {
             e.preventDefault();
+            e.stopPropagation();
             cerrarSesion();
-        });
-    }
+        };
+    });
 }
 function cerrarSesion() {
-    if (confirm("¿Estás seguro de que deseas cerrar tu sesión?")) {
-        // Eliminar los datos de sesión
+    let respuesta = window.confirm("¿Estás seguro de que deseas cerrar tu sesión?");
+    if (respuesta === true) {
         sessionStorage.removeItem("usuarioActivo");
-        // Regresar al inicio
         window.location.href = "index.html";
+    } else {
+        return false;
     }
 }
+document.addEventListener("DOMContentLoaded", activarCerrarSesion);
+
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
     return JSON.parse(localStorage.getItem("reportes")) || [];
@@ -203,3 +204,5 @@ function formatearFecha(marcaTiempo) {
         timeStyle: "short"
     });
 }
+
+document.addEventListener("DOMContentLoaded", activarCerrarSesion);
