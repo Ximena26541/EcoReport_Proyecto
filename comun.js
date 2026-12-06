@@ -51,21 +51,27 @@ function activarCerrarSesion() {
     document.querySelectorAll("#cerrarSesion").forEach(boton => {
         boton.onclick = function(e) {
             e.preventDefault();
+
             let pagina = window.location.pathname;
+
             if (pagina.endsWith("dashboard.html")) {
                 let respuesta = confirm("¿Estás seguro de que deseas cerrar tu sesión?");
+
                 if (!respuesta) {
                     return;
                 }
             }
+
             cerrarSesion();
         };
     });
 }
+
 function cerrarSesion() {
     sessionStorage.removeItem("usuarioActivo");
     window.location.href = "index.html";
 }
+
 document.addEventListener("DOMContentLoaded", activarCerrarSesion);
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
