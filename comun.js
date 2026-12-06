@@ -48,15 +48,6 @@ function protegerPagina(rol) {
     return usuario;
 }
 function activarCerrarSesion() {
-    document.querySelectorAll("#cerrarSesion").forEach(boton => {
-        boton.onclick = function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            cerrarSesion();
-        };
-    });
-}
-function activarCerrarSesion() {
     document.addEventListener("click", function(e) {
         let boton = e.target.closest("#cerrarSesion");
         if (boton) {
@@ -69,7 +60,6 @@ function activarCerrarSesion() {
         }
     });
 }
-activarCerrarSesion();
 // ====== Datos (LocalStorage) ======
 function obtenerReportes() {
     return JSON.parse(localStorage.getItem("reportes")) || [];
@@ -207,3 +197,4 @@ function formatearFecha(marcaTiempo) {
         timeStyle: "short"
     });
 }
+document.addEventListener("DOMContentLoaded", activarCerrarSesion);
